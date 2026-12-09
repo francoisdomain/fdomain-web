@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations, localizePath, type Lang } from '../i18n/ui';
+import { getBooks } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const books = await getBooks(lang);
+---
+<BaseLayout lang={lang} title={t('books.pageTitle')} description={t('books.metaDescription')}>
+  <main class="pt-32 pb-16">
+    <div class="container mx-auto px-4">
+      <h1 class="text-4xl md:text-5xl font-serif font-medium mb-12 text-center">{t('books.pageTitle')}</h1>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
+        {books.map((b) => (
+          <a href={localizePath(`/books/${b.slug}`, lang)} class="group">
+            <div class="aspect-[2/3] bg-cream-100 rounded-lg overflow-hidden mb-6 group-hover:shadow-xl transition-shadow duration-300">
+              <img src={b.data.cover} alt={b.data.title} width="800" height="1200" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="text-2xl font-serif mb-3 group-hover:text-warm-gray-800 transition-colors">{b.data.title}</h2>
+            <p class="text-warm-gray-600 mb-2">{b.data.year}</p>
+            <p class="text-warm-gray-800">{b.data.tagline}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,84 @@
+---
+import { site, ui, type Lang, localizePath, unlocalizePath } from '../i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'book';
+  jsonLd?: Record<string, unknown>[];
+  breadcrumbs?: { name: string; path: string }[];
+  /** Set false for pages that exist in one language only. */
+  alternates?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  image = '/og-image.png',
+  type = 'website',
+  jsonLd = [],
+  breadcrumbs,
+  alternates = true,
+  noindex = false,
+} = Astro.props;
+
+const defaultTitle = ui[lang]['meta.title'];
+const fullTitle = title ? `${title} | ${defaultTitle}` : defaultTitle;
+const desc = description ?? ui[lang]['meta.description'];
+const imageUrl = new URL(image, site.url).href;
+const basePath = unlocalizePath(Astro.url.pathname);
+const canonical = new URL(localizePath(basePath, lang), site.url).href;
+const enUrl = new URL(localizePath(basePath, 'en'), site.url).href;
+const frUrl = new URL(localizePath(basePath, 'fr'), site.url).href;
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: defaultTitle,
+    url: site.url,
+    description: desc,
+    inLanguage: lang,
+  },
+  ...jsonLd,
+];
+if (breadcrumbs) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      item: new URL(b.path, site.url).href,
+    })),
+  });
+}
+---
+<title>{fullTitle}</title>
+<meta name="description" content={desc} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+{alternates && (
+  <>
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+  </>
+)}
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={desc} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={desc} />
+<meta name="twitter:image" content={imageUrl} />
+{schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}

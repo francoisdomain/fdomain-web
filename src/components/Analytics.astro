@@ -1,0 +1,8 @@
+---
+// Cookie consent + tracking. consent.js loads GTM, GA4, Meta Pixel and Google Ads
+// only after the visitor opts in (Google Consent Mode v2), and sends page views itself.
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<script is:inline src="/consent/consent.js" data-privacy-url="/privacy/" data-privacy-url-fr="/fr/privacy/" data-lang={lang}></script>

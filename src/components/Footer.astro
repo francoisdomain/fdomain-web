@@ -1,0 +1,41 @@
+---
+import { useTranslations, localizePath, type Lang } from '../i18n/ui';
+import { getBooks } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const books = await getBooks(lang);
+const link = 'text-warm-gray-600 hover:text-warm-gray-900';
+const year = new Date().getFullYear();
+---
+<footer class="bg-cream-50 border-t">
+  <div class="container mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h2 class="font-serif text-lg font-medium mb-4">{t('footer.books')}</h2>
+        <ul class="space-y-2">
+          {books.map((b) => <li><a href={localizePath(`/books/${b.slug}`, lang)} class={link}>{b.data.title}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-serif text-lg font-medium mb-4">{t('footer.quickLinks')}</h2>
+        <ul class="space-y-2">
+          <li><a href={localizePath('/about', lang)} class={link}>{t('nav.about')}</a></li>
+          <li><a href={localizePath('/books', lang)} class={link}>{t('nav.books')}</a></li>
+          <li><a href={localizePath('/contact', lang)} class={link}>{t('nav.contact')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-serif text-lg font-medium mb-4">{t('footer.legal')}</h2>
+        <ul class="space-y-2">
+          <li><a href={localizePath('/privacy', lang)} class={link}>{t('footer.privacyPolicy')}</a></li>
+          <li><button type="button" data-fd-consent-open class={link}>{t('footer.cookieSettings')}</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 pt-8 border-t text-center text-warm-gray-600">
+      <p>&copy; {year} François Domain. {t('footer.allRightsReserved')}</p>
+    </div>
+  </div>
+</footer>

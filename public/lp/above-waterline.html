@@ -36,8 +36,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Petrona:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- GPT Engineer Select Script -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     
     <!-- Tailwind CDN for styling (for simplicity in this standalone page) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -137,65 +135,28 @@
       }
     </script>
     
-    <!-- Google Tag Manager -->
-    <script>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-M2VDVKK9');
-    </script>
-    <!-- End Google Tag Manager -->
+    <!-- Cookie consent: loads GTM, GA4, Google Ads and Meta Pixel only after opt-in -->
+    <script src="/consent/consent.js" data-privacy-url="/privacy/"></script>
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GM51NBVRBW"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-GM51NBVRBW');
-      
-      // Send pageview on load
-      window.addEventListener('load', function() {
-        console.log("GA4 Sending pageview for landing page");
-        if (typeof window.gtag !== 'undefined') {
-          gtag('event', 'page_view', {
-            page_title: "Above the Waterline", // Just the page title
-            page_location: window.location.href,
-            page_path: window.location.pathname,
-          });
-        }
-      });
-    </script>
-    <!-- End Google Analytics 4 -->
-
-    <!-- Meta Pixel Code -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '578276891199567');
-      fbq('track', 'PageView');
-    </script>
-    <!-- End Meta Pixel Code -->
-    
-    <!-- Google Ads Conversion Tracking -->
+    <!-- Google Ads Conversion Tracking (only sent with marketing consent) -->
     <script>
       function gtag_report_conversion(url) {
-        var callback = function () {
+        var go = function () {
           if (typeof(url) != 'undefined') {
             window.location = url;
           }
         };
+        if (!(window.FDConsent && window.FDConsent.has('marketing'))) {
+          go();
+          return false;
+        }
+        var done = false;
+        var callback = function () { if (!done) { done = true; go(); } };
         gtag('event', 'conversion', {
             'send_to': 'AW-16870357564/jaPKCO35xKwaELz0tOw-',
             'event_callback': callback
         });
+        setTimeout(callback, 1000); // never block the visitor if the tag is slow or blocked
         return false;
       }
     </script>
@@ -221,19 +182,6 @@
     </style>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-      <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2VDVKK9"
-      height="0" width="0" style="display:none;visibility:hidden"></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <!-- Meta Pixel Code (noscript) -->
-    <noscript>
-      <img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=578276891199567&ev=PageView&noscript=1"/>
-    </noscript>
-    <!-- End Meta Pixel Code (noscript) -->
 
     <div class="min-h-screen bg-background">
       <header class="bg-white shadow-sm py-4">
@@ -242,7 +190,6 @@
           <nav>
             <ul class="flex space-x-6">
               <li><a href="https://francoisdomain.com/books" class="hover:underline">Books</a></li>
-              <li><a href="https://francoisdomain.com/blog" class="hover:underline">Blog</a></li>
               <li><a href="https://francoisdomain.com/about" class="hover:underline">About</a></li>
               <li><a href="https://francoisdomain.com/contact" class="hover:underline">Contact</a></li>
             </ul>
@@ -350,9 +297,10 @@
               <ul class="space-y-2 text-warm-gray-600">
                 <li><a href="https://francoisdomain.com" class="hover:text-warm-gray-800">Home</a></li>
                 <li><a href="https://francoisdomain.com/books" class="hover:text-warm-gray-800">Books</a></li>
-                <li><a href="https://francoisdomain.com/blog" class="hover:text-warm-gray-800">Blog</a></li>
                 <li><a href="https://francoisdomain.com/about" class="hover:text-warm-gray-800">About</a></li>
                 <li><a href="https://francoisdomain.com/contact" class="hover:text-warm-gray-800">Contact</a></li>
+                <li><a href="/privacy/" class="hover:text-warm-gray-800">Privacy Policy</a></li>
+                <li><a href="#" data-fd-consent-open class="hover:text-warm-gray-800">Cookie settings</a></li>
               </ul>
             </div>
             

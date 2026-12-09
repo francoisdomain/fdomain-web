@@ -1,0 +1,109 @@
+---
+import { useTranslations, localizePath, unlocalizePath, type Lang } from '../i18n/ui';
+import { getBooks } from '../lib/content';
+
+interface Props { lang: Lang; hasFrench?: boolean }
+const { lang, hasFrench = true } = Astro.props;
+const t = useTranslations(lang);
+const books = await getBooks(lang);
+const base = unlocalizePath(Astro.url.pathname);
+const enHref = localizePath(base, 'en');
+const frHref = hasFrench ? localizePath(base, 'fr') : localizePath('/', 'fr');
+const locales = [
+  { code: 'us', label: t('locale.us'), href: enHref },
+  { code: 'uk', label: t('locale.uk'), href: enHref },
+  { code: 'fr', label: t('locale.fr'), href: frHref },
+];
+const link = 'hover:text-warm-gray-800 transition-colors';
+const menuItem = 'block w-full text-left px-4 py-2 hover:bg-cream-100 transition-colors';
+---
+<nav class="fixed top-0 left-0 right-0 bg-background/80 backdrop-blur-md z-50 border-b">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href={localizePath('/', lang)} class="flex items-center space-x-2">
+        <img src="/img/FD_LOGO%20small.png" alt="" width="32" height="32" class="w-8 h-8 object-contain rounded" />
+        <span class="font-serif text-xl font-medium">François Domain</span>
+      </a>
+
+      <div class="hidden md:flex items-center space-x-8">
+        <a href={localizePath('/about', lang)} class={link}>{t('nav.about')}</a>
+
+        <details class="relative nav-dropdown">
+          <summary class={`flex items-center space-x-2 list-none ${link}`}>
+            <span>{t('nav.books')}</span>
+            <svg class="chevron transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <div class="absolute top-full right-0 mt-2 bg-white rounded-lg shadow-lg py-2 w-48 border">
+            {books.map((b) => <a href={localizePath(`/books/${b.slug}`, lang)} class={menuItem}>{b.data.title}</a>)}
+            <div class="border-t my-2"></div>
+            <a href={localizePath('/books', lang)} class={`${menuItem} text-warm-gray-600`}>{t('nav.viewAllBooks')}</a>
+          </div>
+        </details>
+
+        <a href={localizePath('/contact', lang)} class={link}>{t('nav.contact')}</a>
+
+        <details class="relative nav-dropdown">
+          <summary class={`flex items-center space-x-2 list-none ${link}`}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+            <span>{t('nav.language')}</span>
+          </summary>
+          <div class="absolute top-full right-0 mt-2 bg-white rounded-lg shadow-lg py-2 w-48 border">
+            {locales.map((l) => <a href={l.href} data-set-locale={l.code} class={menuItem} hreflang={l.code === 'fr' ? 'fr' : 'en'}>{l.label}</a>)}
+          </div>
+        </details>
+      </div>
+
+      <button id="menu-toggle" type="button" class="md:hidden p-2 hover:bg-cream-100 rounded-lg transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label={t('nav.menu')}>
+        <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <svg class="icon-close hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="md:hidden bg-white border-t hidden">
+    <div class="container mx-auto px-4 py-4 space-y-4">
+      <a href={localizePath('/about', lang)} class={`block ${link}`}>{t('nav.about')}</a>
+      <div class="space-y-2">
+        <p class="font-medium">{t('nav.books')}</p>
+        <div class="pl-4 space-y-2">
+          {books.map((b) => <a href={localizePath(`/books/${b.slug}`, lang)} class={`block ${link}`}>{b.data.title}</a>)}
+        </div>
+      </div>
+      <a href={localizePath('/contact', lang)} class={`block ${link}`}>{t('nav.contact')}</a>
+      <div class="border-t pt-4">
+        <p class="text-sm text-warm-gray-600 mb-2">{t('nav.language')}</p>
+        {locales.map((l) => <a href={l.href} data-set-locale={l.code} class={`block w-full text-left py-2 ${link}`}>{l.label}</a>)}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .nav-dropdown summary::-webkit-details-marker { display: none; }
+  .nav-dropdown[open] .chevron { transform: rotate(180deg); }
+</style>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const open = menu!.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('.icon-open')?.classList.toggle('hidden', open);
+    toggle.querySelector('.icon-close')?.classList.toggle('hidden', !open);
+  });
+
+  // Only one dropdown open at a time; close on outside click or Escape.
+  const dropdowns = Array.from(document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown'));
+  dropdowns.forEach((d) =>
+    d.addEventListener('toggle', () => {
+      if (d.open) dropdowns.forEach((o) => o !== d && (o.open = false));
+    }),
+  );
+  document.addEventListener('click', (e) => {
+    dropdowns.forEach((d) => !d.contains(e.target as Node) && (d.open = false));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') dropdowns.forEach((d) => (d.open = false));
+  });
+</script>
