@@ -1,0 +1,55 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --color-background: hsl(30 20% 97%);
+  --color-foreground: hsl(20 14.3% 4.1%);
+  --color-primary: hsl(24 9.8% 10%);
+  --color-border: hsl(20 5.9% 90%);
+
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #f5f1e4;
+
+  --color-warm-gray-50: #f7f7f7;
+  --color-warm-gray-100: #e1e1e1;
+  --color-warm-gray-200: #cfcfcf;
+  --color-warm-gray-600: #525252;
+  --color-warm-gray-800: #262626;
+  --color-warm-gray-900: #171717;
+
+  --font-serif: 'Cabinet Grotesk', sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', sans-serif;
+
+  --radius-lg: 0.75rem;
+  --radius-md: calc(0.75rem - 2px);
+  --radius-sm: calc(0.75rem - 4px);
+
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= 96rem) { max-width: 1400px; }
+}
+
+@layer base {
+  *, ::after, ::before { border-color: var(--color-border); }
+  body { @apply bg-background text-foreground font-sans; }
+  h1, h2, h3, h4, h5, h6 { @apply font-serif; }
+  button { cursor: pointer; }
+}
+
+.page-transition { animation: var(--animate-fade-in); }
+@media (prefers-reduced-motion: reduce) { .page-transition { animation: none; } }
+
+/* Prologue: book-style indented paragraphs, blank-line scene breaks */
+.prologue p { margin: 0; text-indent: 2rem; }
+.prologue p:first-child, .prologue hr + p { text-indent: 0; }
+.prologue hr.scene-break { border: 0; margin: 1.5em 0; }

@@ -1,0 +1,33 @@
+---
+interface Props { href: string; hrefUK?: string; label: string; title: string; isbn: string }
+const { href, hrefUK, label, title, isbn } = Astro.props;
+---
+<a
+  href={href}
+  data-amazon-uk={hrefUK}
+  data-buy-title={title}
+  data-buy-isbn={isbn}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="buy-button inline-flex items-center px-6 py-3 bg-[#FF9900] hover:bg-[#FF9900]/90 text-white rounded-lg transition-colors"
+  aria-label={`${label}: ${title}`}
+>
+  <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>
+  {label}
+</a>
+
+<script>
+  // Google Ads conversion + Meta Pixel event when someone heads to Amazon.
+  document.querySelectorAll<HTMLAnchorElement>('a.buy-button').forEach((a) => {
+    a.addEventListener('click', () => {
+      const w = window as any;
+      if (!w.FDConsent?.has('marketing')) return;
+      w.gtag?.('event', 'conversion', { send_to: 'AW-16870357564/jaPKCO35xKwaELz0tOw-' });
+      w.fbq?.('track', 'InitiateCheckout', {
+        content_name: a.dataset.buyTitle,
+        content_ids: [a.dataset.buyIsbn],
+        content_type: 'product',
+      });
+    });
+  });
+</script>

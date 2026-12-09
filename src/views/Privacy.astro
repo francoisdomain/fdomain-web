@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+// Content (including its own H1) comes from src/content/legal/privacy.<lang>.md
+const entries = await getCollection('legal');
+const entry = entries.find((e) => e.filePath?.endsWith(`privacy.${lang}.md`));
+if (!entry) throw new Error(`Missing src/content/legal/privacy.${lang}.md`);
+const { Content } = await render(entry);
+---
+<BaseLayout lang={lang} title={entry.data.title ?? t('footer.privacyPolicy')} description={entry.data.description}>
+  <main class="pt-32 pb-16">
+    <div class="container mx-auto px-4">
+      <article class="max-w-3xl mx-auto prose prose-lg">
+        <Content />
+      </article>
+    </div>
+  </main>
+</BaseLayout>

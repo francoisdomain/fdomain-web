@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Analytics from '../components/Analytics.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../i18n/ui';
+import { localizePath, unlocalizePath } from '../i18n/ui';
+
+type SEOProps = Omit<import('../components/SEO.astro').Props, 'lang'>;
+interface Props extends SEOProps {
+  lang: Lang;
+  /** false when this page has no French (or English) version */
+  hasTranslation?: boolean;
+}
+const { lang, hasTranslation = true, ...seo } = Astro.props;
+const frUrl = hasTranslation ? localizePath(unlocalizePath(Astro.url.pathname), 'fr') : '';
+---
+<!doctype html>
+<html lang={lang} data-fr-url={lang === 'en' ? frUrl : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="François Domain" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      // Locale preference (en-US, en-UK, fr-FR), kept in the same cookie as the old site.
+      (function () {
+        var m = document.cookie.match(/(?:^|; )preferred-locale=([^;]+)/);
+        var saved = m ? decodeURIComponent(m[1]) : null;
+        var nav = navigator.language || '';
+        var locale = saved || (/^fr/i.test(nav) ? 'fr-FR' : /GB|UK/i.test(nav) ? 'en-UK' : 'en-US');
+        window.FD = { locale: locale };
+        var html = document.documentElement;
+        var frUrl = html.getAttribute('data-fr-url');
+        // Send French readers to the French version of the page, unless they chose English.
+        if (locale === 'fr-FR' && html.lang === 'en' && frUrl && !/bot|crawl|spider/i.test(navigator.userAgent)) {
+          location.replace(frUrl + location.search + location.hash);
+        }
+      })();
+    </script>
+    <SEO lang={lang} {...seo} alternates={hasTranslation && seo.alternates !== false} />
+    <Analytics lang={lang} />
+  </head>
+  <body class="min-h-screen bg-background">
+    <Navigation lang={lang} hasFrench={hasTranslation} />
+    <slot />
+    <Footer lang={lang} />
+    <script is:inline>
+      (function () {
+        var map = { us: 'en-US', uk: 'en-UK', fr: 'fr-FR' };
+        document.querySelectorAll('[data-set-locale]').forEach(function (a) {
+          a.addEventListener('click', function () {
+            var v = map[a.getAttribute('data-set-locale')];
+            document.cookie = 'preferred-locale=' + v + '; path=/; max-age=31536000; SameSite=Lax';
+          });
+        });
+        // UK readers get UK Amazon links on English pages.
+        if (window.FD.locale === 'en-UK') {
+          document.querySelectorAll('a[data-amazon-uk]').forEach(function (a) {
+            a.href = a.getAttribute('data-amazon-uk');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

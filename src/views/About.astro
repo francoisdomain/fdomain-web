@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations, site, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.url}/#identity`,
+  name: 'François Domain',
+  url: site.url,
+  jobTitle: lang === 'fr' ? 'Auteur' : 'Author',
+  description: t('about.metaDescription'),
+  sameAs: Object.values(site.authorProfile),
+};
+---
+<BaseLayout lang={lang} title={t('about.pageTitle')} description={t('about.metaDescription')} jsonLd={[person]}>
+  <main class="pt-32 pb-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-serif font-medium mb-8 text-center">{t('about.pageTitle')}</h1>
+        <div class="prose prose-lg mx-auto">
+          <p class="text-lg text-warm-gray-800 mb-6">{t('about.intro')}</p>
+          <p class="text-lg text-warm-gray-800 mb-6">{t('about.mainText')}</p>
+          <h2 class="text-2xl font-serif font-medium mt-12 mb-6">{t('about.comingTitle')}</h2>
+          <p class="text-lg text-warm-gray-800 mb-6">{t('about.coming')}</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
