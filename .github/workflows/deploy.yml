@@ -3,8 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -28,14 +26,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
-  # Pull requests only build (to catch errors); the site is deployed from main.
+  # Pull requests are checked by ci.yml; this workflow only deploys main.
   deploy:
-    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
