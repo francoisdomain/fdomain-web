@@ -1,0 +1,98 @@
+---
+// Contact form, delivered by email through FormSubmit (formsubmit.co), the same
+// setup as oval-ltd.com. No account and no tracking cookies: it works whatever
+// the visitor chose in the cookie banner. Spam is filtered with a honeypot field.
+import { useTranslations, site, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; idPrefix?: string }
+const { lang, idPrefix = 'contact' } = Astro.props;
+const t = useTranslations(lang);
+const id = (name: string) => `${idPrefix}-${name}`;
+const field = 'w-full px-4 py-3 rounded-lg border border-warm-gray-200 focus:outline-none focus:ring-2 focus:ring-warm-gray-900 focus:border-transparent transition-colors bg-white';
+const label = 'block text-sm font-medium text-warm-gray-800 mb-2';
+const topics = ['representation', 'rights', 'press', 'reader', 'other'] as const;
+---
+<form
+  class="fd-contact-form space-y-6 text-left"
+  action={site.contactEndpoint}
+  method="POST"
+  data-msg-sending={t('contact.sendingButton')}
+  data-msg-success={t('contact.successMessage')}
+  data-msg-error={t('contact.errorMessage')}
+  data-subject={t('contact.emailSubject')}
+  data-autoreply={t('contact.autoreply')}
+>
+  <div class="grid gap-6 md:grid-cols-2">
+    <div>
+      <label for={id('name')} class={label}>{t('contact.nameLabel')}</label>
+      <input type="text" id={id('name')} name="name" autocomplete="name" required class={field} placeholder={t('contact.namePlaceholder')} />
+    </div>
+    <div>
+      <label for={id('email')} class={label}>{t('contact.emailLabel')}</label>
+      <input type="email" id={id('email')} name="email" autocomplete="email" required class={field} placeholder={t('contact.emailPlaceholder')} />
+    </div>
+  </div>
+  <div>
+    <label for={id('topic')} class={label}>{t('contact.topicLabel')}</label>
+    <select id={id('topic')} name="topic" class={field}>
+      {topics.map((k) => <option value={t(`contact.topic.${k}`)}>{t(`contact.topic.${k}`)}</option>)}
+    </select>
+  </div>
+  <div>
+    <label for={id('message')} class={label}>{t('contact.messageLabel')}</label>
+    <textarea id={id('message')} name="message" rows="6" required class={field} placeholder={t('contact.messagePlaceholder')}></textarea>
+  </div>
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+  <p class="text-sm text-warm-gray-600">
+    {t('contact.privacyNote')} <a href={lang === 'fr' ? '/fr/privacy/' : '/privacy/'} class="underline hover:text-warm-gray-900">{t('footer.privacyPolicy')}</a>.
+  </p>
+  <p class="fd-contact-status text-center hidden" role="status" aria-live="polite"></p>
+  <button type="submit" class="w-full px-6 py-3 bg-warm-gray-900 text-white rounded-lg hover:bg-warm-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+    {t('contact.sendButton')}
+  </button>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.fd-contact-form').forEach((form) => {
+    const status = form.querySelector('.fd-contact-status') as HTMLElement;
+    const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const show = (msg: string, ok: boolean) => {
+      status.textContent = msg;
+      status.className = `fd-contact-status text-center ${ok ? 'text-green-700' : 'text-red-700'}`;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      if (data._honey) return; // bot
+      delete data._honey;
+      for (const k of Object.keys(data)) if (!String(data[k]).trim()) delete data[k];
+      const d = form.dataset;
+      Object.assign(data, {
+        _subject: `${d.subject} ${data.topic ?? ''}`.trim(),
+        _template: 'table',
+        _replyto: data.email,
+        _autoresponse: d.autoreply,
+      });
+      const original = button.textContent;
+      button.disabled = true;
+      button.textContent = d.msgSending!;
+      try {
+        const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false || json.success === 'false') throw new Error(json.message || res.status);
+        form.reset();
+        show(d.msgSuccess!, true);
+        (window as any).dataLayer?.push({ event: 'contact_form_submit' });
+      } catch {
+        show(d.msgError!, false);
+      } finally {
+        button.disabled = false;
+        button.textContent = original;
+      }
+    });
+  });
+</script>

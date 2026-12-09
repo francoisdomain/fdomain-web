@@ -32,7 +32,7 @@
     adsId: 'AW-16870357564',
     pixelId: '578276891199567',
     storageKey: 'fd-consent',
-    version: 1, // bump to ask everyone again (e.g. when a new tracker is added)
+    version: 2, // bump to ask everyone again (e.g. when a new tracker is added)
     maxAgeDays: 182, // ask again after ~6 months (CNIL guidance)
     privacyUrl: '/privacy',
     privacyUrlFr: '/privacy'

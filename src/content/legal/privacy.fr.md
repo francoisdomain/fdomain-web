@@ -13,7 +13,7 @@ Cette politique explique quelles données personnelles sont collectées lorsque 
 
 ## Responsable du traitement
 
-Le responsable du traitement est **François Domain**, auteur. Vous pouvez me contacter au sujet de cette politique à l'adresse **[francois@francoisdomain.com](mailto:francois@francoisdomain.com)** ou via le [formulaire de contact](/fr/contact/).
+Le responsable du traitement est **François Domain**, auteur. Vous pouvez me contacter au sujet de cette politique via le [formulaire de contact](/fr/contact/).
 
 ## Ce que je collecte et pourquoi
 
@@ -36,7 +36,6 @@ Lors de votre première visite, un bandeau vous demande votre choix. **Aucun coo
 |---|---|---|
 | `preferred-locale` (cookie) | Mémorise la langue choisie | 1 an |
 | `fd-consent` (stockage local) | Mémorise votre choix concernant les cookies | 6 mois, puis la question vous est reposée |
-| `_GRECAPTCHA` (déposé par Google) | Protège le formulaire de contact contre le spam, uniquement sur la page de contact | 6 mois |
 
 ### Mesure d'audience (uniquement avec votre consentement)
 
@@ -58,8 +57,7 @@ Le retrait de votre consentement supprime ces cookies de ce site et empêche le 
 J'utilise les prestataires suivants, qui agissent pour mon compte ou en tant que responsables indépendants de leurs propres traitements :
 
 - **GitHub** (GitHub Inc., États-Unis), qui héberge le site.
-- **Formspree** (États-Unis), qui m'achemine les messages du formulaire de contact.
-- **Google reCAPTCHA** (Google Ireland / Google LLC), qui protège le formulaire de contact contre le spam.
+- **FormSubmit** (formsubmit.co), qui m'achemine par email les messages du formulaire de contact et vous envoie un accusé de réception automatique. Il ne dépose aucun cookie.
 - **Google Analytics, Google Tag Manager et Google Ads** (Google Ireland / Google LLC), uniquement avec votre consentement.
 - **Pixel Meta** (Meta Platforms Ireland / Meta Platforms Inc.), uniquement avec votre consentement.
 
@@ -67,7 +65,7 @@ Certains de ces prestataires sont établis aux États-Unis ou y transfèrent des
 
 ## Vos droits
 
-Vous disposez d'un droit d'accès, de rectification et d'effacement de vos données, d'un droit à la limitation et d'opposition à leur traitement, d'un droit à la portabilité, ainsi que du droit de retirer votre consentement à tout moment, sans effet sur les traitements déjà réalisés. Pour exercer ces droits, écrivez à [francois@francoisdomain.com](mailto:francois@francoisdomain.com).
+Vous disposez d'un droit d'accès, de rectification et d'effacement de vos données, d'un droit à la limitation et d'opposition à leur traitement, d'un droit à la portabilité, ainsi que du droit de retirer votre consentement à tout moment, sans effet sur les traitements déjà réalisés. Pour exercer ces droits, écrivez-moi via le [formulaire de contact](/fr/contact/).
 
 Si vous estimez que vos données ne sont pas traitées correctement, vous pouvez introduire une réclamation auprès d'une autorité de protection des données, par exemple la **CNIL** en France ([cnil.fr](https://www.cnil.fr)) ou l'**ICO** au Royaume-Uni ([ico.org.uk](https://ico.org.uk)).
 

@@ -8,9 +8,9 @@ export const defaultLang: Lang = 'en';
 export const site = {
   name: 'François Domain',
   url: 'https://francoisdomain.com',
-  agencyUrl: 'https://www.editio-dialog.com/fr/domain-francois.html',
-  formspree: 'https://formspree.io/f/mpwqnnlo',
-  recaptchaSiteKey: '6LcaoN8qAAAAAMQD4aRhO3QXissQBN9fLY5x7VnX',
+  // FormSubmit (formsubmit.co), addressed by its random alias so that the real
+  // email address never appears on the site. Never put the address itself here.
+  contactEndpoint: 'https://formsubmit.co/89098fa0c7db9a1b104f10995059551a',
   authorProfile: {
     us: 'https://www.amazon.com/stores/author/B00AWHVO4C',
     uk: 'https://www.amazon.co.uk/stores/author/B00AWHVO4C',
@@ -41,10 +41,10 @@ export const ui = {
     'sections.aboutText':
       'Raw and visceral, Domain’s body of work navigates the two-way mirrors through which we shape ourselves and the intangible borders where we seek refuge. He explores ambiguous connections, challenges identity, certainties, and illusions—ultimately confronting the most complex human relationship of all: the one with oneself.',
     'sections.contactTitle': 'Get in Touch',
-    'sections.contactText': 'François Domain is represented by the Editio Dialog literary agency.',
+    'sections.contactText':
+      'For literary representation, rights and translations, press, events, or simply to share your thoughts on the books, send a message below.',
 
     'buttons.learnMore': 'Learn More',
-    'buttons.agency': 'Editio Dialog Agency',
 
     'footer.books': 'Books',
     'footer.quickLinks': 'Quick Links',
@@ -78,7 +78,8 @@ export const ui = {
     'contact.title': 'Get in Touch',
     'contact.metaDescription':
       'Get in touch with François Domain for speaking engagements, book signings, or to share your thoughts about his books.',
-    'contact.subtitle': 'François Domain is represented by the Editio Dialog literary agency.',
+    'contact.subtitle':
+      'For literary representation, rights and translations, press, events, or simply to share your thoughts on the books, send a message below.',
     'contact.nameLabel': 'Name',
     'contact.namePlaceholder': 'Your name',
     'contact.emailLabel': 'Email',
@@ -87,10 +88,19 @@ export const ui = {
     'contact.messagePlaceholder': 'Your message...',
     'contact.sendButton': 'Send Message',
     'contact.sendingButton': 'Sending...',
-    'contact.successMessage': "Thank you for your message. We'll get back to you soon!",
+    'contact.successMessage': "Thank you for your message. I'll get back to you soon.",
+    'contact.topicLabel': 'About',
+    'contact.topic.representation': 'Literary representation',
+    'contact.topic.rights': 'Rights and translations',
+    'contact.topic.press': 'Press, events and signings',
+    'contact.topic.reader': 'A reader’s message',
+    'contact.topic.other': 'Something else',
+    'contact.privacyNote': 'Your message is sent to me by email and only used to reply to you. See the',
+    'contact.emailSubject': 'francoisdomain.com:',
+    'contact.autoreply':
+      'Thank you for your message. I read everything that comes in and will get back to you as soon as I can.\n\nFrançois Domain\nfrancoisdomain.com',
     'contact.errorMessage':
       'Sorry, there was a problem sending your message. Please try again later.',
-    'contact.verificationRequired': 'Please complete the reCAPTCHA verification.',
 
     'notFound.title': 'Oops! Page not found',
     'notFound.text':
@@ -123,10 +133,10 @@ export const ui = {
     'sections.aboutText':
       "Dans des textes à fleur de peau, Domain ausculte et navigue ces miroirs sans tain à travers lesquels on se construit, ces frontières hypothétiques où l'on s'abrite. Sans filtre et sans concession, les romans de François Domain traquent l'ambiguité, questionnent l'identité, dissèquent les relations humaines — en particulier celle de l'homme face à lui-même.",
     'sections.contactTitle': 'Contacter François Domain',
-    'sections.contactText': "François Domain est représenté par l'agence Editio Dialog.",
+    'sections.contactText':
+      'Représentation littéraire, droits et traductions, presse, événements, ou simplement un mot sur les livres : écrivez-moi ci-dessous.',
 
     'buttons.learnMore': 'En savoir plus',
-    'buttons.agency': 'Agence Editio Dialog',
 
     'footer.books': 'Livres',
     'footer.quickLinks': 'Liens Rapides',
@@ -158,8 +168,10 @@ export const ui = {
 
 
     'contact.title': 'Contacter François Domain',
-    'contact.metaDescription': 'Contacter François Domain et son agence littéraire, Editio Dialog.',
-    'contact.subtitle': "François Domain est représenté par l'agence Editio Dialog.",
+    'contact.metaDescription':
+      'Contacter François Domain : représentation littéraire, droits et traductions, presse, rencontres et dédicaces, ou un mot de lecteur.',
+    'contact.subtitle':
+      'Représentation littéraire, droits et traductions, presse, événements, ou simplement un mot sur les livres : écrivez-moi ci-dessous.',
     'contact.nameLabel': 'Nom',
     'contact.namePlaceholder': 'Votre nom',
     'contact.emailLabel': 'Email',
@@ -168,10 +180,19 @@ export const ui = {
     'contact.messagePlaceholder': 'Votre message...',
     'contact.sendButton': 'Envoyer',
     'contact.sendingButton': 'Envoi en cours...',
-    'contact.successMessage': 'Merci pour votre message. Nous vous répondrons bientôt !',
+    'contact.successMessage': 'Merci pour votre message. Je vous réponds au plus vite.',
+    'contact.topicLabel': 'Objet',
+    'contact.topic.representation': 'Représentation littéraire',
+    'contact.topic.rights': 'Droits et traductions',
+    'contact.topic.press': 'Presse, rencontres et dédicaces',
+    'contact.topic.reader': 'Un mot de lecteur',
+    'contact.topic.other': 'Autre',
+    'contact.privacyNote': 'Votre message m’est transmis par email et ne sert qu’à vous répondre. Voir la',
+    'contact.emailSubject': 'francoisdomain.com :',
+    'contact.autoreply':
+      'Merci pour votre message. Je lis tout ce que je reçois et vous répondrai dès que possible.\n\nFrançois Domain\nfrancoisdomain.com',
     'contact.errorMessage':
       "Désolé, il y a eu un problème lors de l'envoi de votre message. Veuillez réessayer plus tard.",
-    'contact.verificationRequired': 'Veuillez compléter la vérification reCAPTCHA.',
 
     'notFound.title': 'Page introuvable',
     'notFound.text':

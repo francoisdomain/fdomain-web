@@ -13,7 +13,7 @@ This policy explains what personal data is collected when you visit **francoisdo
 
 ## Who is responsible
 
-The data controller is **François Domain**, author. You can reach me about anything in this policy at **[francois@francoisdomain.com](mailto:francois@francoisdomain.com)** or through the [contact form](/contact/).
+The data controller is **François Domain**, author. You can reach me about anything in this policy through the [contact form](/contact/).
 
 ## What I collect and why
 
@@ -36,7 +36,6 @@ When you first visit, a banner asks for your choice. **No analytics or marketing
 |---|---|---|
 | `preferred-locale` (cookie) | Remembers the language you chose | 1 year |
 | `fd-consent` (local storage) | Remembers your cookie choice | 6 months, then you are asked again |
-| `_GRECAPTCHA` (set by Google) | Protects the contact form from spam, only on the contact page | 6 months |
 
 ### Analytics (only with your consent)
 
@@ -58,8 +57,7 @@ Withdrawing consent deletes these cookies from this site and stops the scripts f
 I use the following service providers, each acting on my behalf or as an independent controller for their own processing:
 
 - **GitHub** (GitHub Inc., USA), which hosts the website.
-- **Formspree** (USA), which delivers contact form messages to me.
-- **Google reCAPTCHA** (Google Ireland / Google LLC), which protects the contact form from spam.
+- **FormSubmit** (formsubmit.co), which delivers contact form messages to me by email and sends you an automatic confirmation. It sets no cookies.
 - **Google Analytics, Google Tag Manager and Google Ads** (Google Ireland / Google LLC), only with your consent.
 - **Meta Pixel** (Meta Platforms Ireland / Meta Platforms Inc.), only with your consent.
 
@@ -67,7 +65,7 @@ Some of these providers are based in, or transfer data to, the United States. Th
 
 ## Your rights
 
-You have the right to access, correct or delete your personal data, to restrict or object to its use, to receive it in a portable format, and to withdraw your consent at any time without affecting what was done before. To exercise any of these rights, email [francois@francoisdomain.com](mailto:francois@francoisdomain.com).
+You have the right to access, correct or delete your personal data, to restrict or object to its use, to receive it in a portable format, and to withdraw your consent at any time without affecting what was done before. To exercise any of these rights, write to me through the [contact form](/contact/).
 
 If you think your data has been mishandled, you can complain to your data protection authority, for example the **CNIL** in France ([cnil.fr](https://www.cnil.fr)) or the **ICO** in the UK ([ico.org.uk](https://ico.org.uk)).
 
